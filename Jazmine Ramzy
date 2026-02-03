@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shut The F**k Up - The Art of Powerful Listening | Jazmine L. Ramzy</title>
+    <meta name="description" content="A groundbreaking book on listening to yourself first, breaking the envy-shame-anger cycle, and reclaiming real connection in a world that won't stop talking.">
+
+```
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Tenor+Sans&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --cream: #FAF7F2;
+        --charcoal: #2A2A2A;
+        --deep-rust: #8B4513;
+        --soft-gold: #D4AF37;
+        --muted-sage: #9CAF88;
+        --warm-gray: #E8E4DF;
+        
+        --font-display: 'Cormorant Garamond', serif;
+        --font-body: 'Tenor Sans', sans-serif;
+        
+        --transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: var(--font-body);
+        background: var(--cream);
+        color: var(--charcoal);
+        line-height: 1.8;
+        overflow-x: hidden;
+    }
+    
+    html {
+        scroll-behavior: smooth;
+    }
+    
+    /* Hero Section */
+    .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        padding: 2rem;
+        overflow: hidden;
+    }
+    
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+            radial-gradient(circle at 80% 70%, rgba(156, 175, 136, 0.08) 0%, transparent 50%);
+        pointer-events: none;
+        animation: float 20s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+        0%, 100% { transform: translate(0, 0); }
+        50% { transform: translate(30px, -30px); }
+    }
+    
+    .hero-content {
+        max-width: 1200px;
+        text-align: center;
+        position: relative;
+        z-index: 1;
+        animation: fadeInUp 1.2s ease-out;
+    }
+    
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .hero h1 {
+        font-family: var(--font-display);
+        font-size: clamp(3rem, 8vw, 7rem);
+        font-weight: 300;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+        font-style: italic;
+    }
+    
+    .hero h1 strong {
+        font-weight: 600;
+        display: block;
+        font-style: normal;
+        margin-top: 0.2em;
+    }
+    
+    .hero .subtitle {
+        font-family: var(--font-body);
+        font-size: clamp(1rem, 2vw, 1.3rem);
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--deep-rust);
+        margin-bottom: 2rem;
+        animation: fadeInUp 1.2s ease-out 0.2s backwards;
+    }
+    
+    .hero .tagline {
+        font-family: var(--font-display);
+        font-size: clamp(1.3rem, 3vw, 2rem);
+        max-width: 800px;
+        margin: 0 auto 3rem;
+        color: var(--charcoal);
+        opacity: 0.9;
+        animation: fadeInUp 1.2s ease-out 0.4s backwards;
+    }
+    
+    .cta-buttons {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        animation: fadeInUp 1.2s ease-out 0.6s backwards;
+    }
+    
+    .btn {
+        padding: 1rem 2.5rem;
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .btn-primary {
+        background: var(--charcoal);
+        color: var(--cream);
+    }
+    
+    .btn-primary::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        background: var(--deep-rust);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        transition: width 0.6s ease, height 0.6s ease;
+        z-index: 0;
+    }
+    
+    .btn-primary:hover::before {
+        width: 400px;
+        height: 400px;
+    }
+    
+    .btn-primary span {
+        position: relative;
+        z-index: 1;
+    }
+    
+    .btn-secondary {
+        background: transparent;
+        color: var(--charcoal);
+        border: 2px solid var(--charcoal);
+    }
+    
+    .btn-secondary:hover {
+        background: var(--charcoal);
+        color: var(--cream);
+    }
+    
+    .scroll-indicator {
+        position: absolute;
+        bottom: 3rem;
+        left: 50%;
+        transform: translateX(-50%);
+        animation: bounce 2s infinite;
+    }
+    
+    @keyframes bounce {
+        0%, 20%, 50%, 80%, 100% { transform: translate(-50%, 0); }
+        40% { transform: translate(-50%, -10px); }
+        60% { transform: translate(-50%, -5px); }
+    }
+    
+    .scroll-indicator::before {
+        content: '↓';
+        font-size: 2rem;
+        color: var(--deep-rust);
+        opacity: 0.5;
+    }
+    
+    /* Section Styles */
+    section {
+        padding: 8rem 2rem;
+        position: relative;
+    }
+    
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 300;
+        font-style: italic;
+        text-align: center;
+        margin-bottom: 1rem;
+        letter-spacing: -0.01em;
+    }
+    
+    .section-subtitle {
+        font-family: var(--font-body);
+        font-size: 1rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        text-align: center;
+        color: var(--deep-rust);
+        margin-bottom: 4rem;
+    }
+    
+    /* About Section */
+    .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+    }
+    
+    .about-text p {
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+        line-height: 1.9;
+    }
+    
+    .about-text p:first-child {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-style: italic;
+        color: var(--deep-rust);
+    }
+    
+    .about-image {
+        position: relative;
+        aspect-ratio: 3/4;
+        background: var(--warm-gray);
+        border-radius: 2px;
+        overflow: hidden;
+    }
+    
+    .about-image::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border: 1px solid rgba(42, 42, 42, 0.1);
+        pointer-events: none;
+    }
+    
+    /* Free Downloads Section */
+    .downloads {
+        background: linear-gradient(135deg, var(--warm-gray) 0%, var(--cream) 100%);
+    }
+    
+    .download-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 3rem;
+        margin-top: 3rem;
+    }
+    
+    .download-card {
+        background: white;
+        padding: 3rem;
+        border-radius: 2px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+        transition: var(--transition);
+        border: 1px solid rgba(42, 42, 42, 0.05);
+    }
+    
+    .download-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    }
+    
+    .download-icon {
+        width: 60px;
+        height: 60px;
+        background: var(--deep-rust);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        font-size: 1.8rem;
+    }
+    
+    .download-card h3 {
+        font-family: var(--font-display);
+        font-size: 1.8rem;
+        font-weight: 400;
+        margin-bottom: 1rem;
+        font-style: italic;
+    }
+    
+    .download-card p {
+        margin-bottom: 2rem;
+        line-height: 1.8;
+        color: #666;
+    }
+    
+    .download-card .btn {
+        width: 100%;
+        justify-content: center;
+        display: inline-block;
+        text-align: center;
+    }
+    
+    /* Email Form */
+    .email-form {
+        margin-top: 1.5rem;
+    }
+    
+    .email-form input {
+        width: 100%;
+        padding: 1rem;
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        border: 1px solid #ddd;
+        margin-bottom: 1rem;
+        transition: var(--transition);
+    }
+    
+    .email-form input:focus {
+        outline: none;
+        border-color: var(--deep-rust);
+    }
+    
+    .email-form .btn {
+        width: 100%;
+    }
+    
+    .form-note {
+        font-size: 0.75rem;
+        color: #999;
+        margin-top: 0.5rem;
+        text-align: center;
+    }
+    
+    /* Frameworks Section */
+    .frameworks {
+        background: var(--charcoal);
+        color: var(--cream);
+    }
+    
+    .frameworks .section-title {
+        color: var(--cream);
+    }
+    
+    .frameworks .section-subtitle {
+        color: var(--soft-gold);
+    }
+    
+    .framework-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+    }
+    
+    .framework-item {
+        padding: 2rem;
+        background: rgba(250, 247, 242, 0.08);
+        border: 1px solid rgba(250, 247, 242, 0.15);
+        transition: var(--transition);
+    }
+    
+    .framework-item:hover {
+        background: rgba(250, 247, 242, 0.12);
+        border-color: var(--soft-gold);
+    }
+    
+    .framework-item h3 {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-style: italic;
+        margin-bottom: 1rem;
+        color: var(--soft-gold);
+    }
+    
+    .framework-item p {
+        line-height: 1.8;
+        color: var(--cream);
+        opacity: 0.95;
+    }
+    
+    /* Articles Section */
+    .articles-preview {
+        background: var(--cream);
+    }
+    
+    .article-list {
+        display: grid;
+        gap: 2rem;
+    }
+    
+    .article-item {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 2rem;
+        padding: 2rem;
+        background: white;
+        border: 1px solid rgba(42, 42, 42, 0.05);
+        transition: var(--transition);
+        align-items: center;
+    }
+    
+    .article-item:hover {
+        box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+    }
+    
+    .article-number {
+        font-family: var(--font-display);
+        font-size: 4rem;
+        font-style: italic;
+        color: var(--deep-rust);
+        opacity: 0.3;
+        line-height: 1;
+    }
+    
+    .article-content h3 {
+        font-family: var(--font-display);
+        font-size: 1.8rem;
+        font-weight: 400;
+        font-style: italic;
+        margin-bottom: 0.5rem;
+    }
+    
+    .article-content p {
+        line-height: 1.8;
+        color: #666;
+    }
+    
+    .article-download {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .article-download a {
+        padding: 0.75rem 1.5rem;
+        font-family: var(--font-body);
+        font-size: 0.85rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        text-decoration: none;
+        text-align: center;
+        border: 2px solid var(--deep-rust);
+        color: var(--deep-rust);
+        transition: var(--transition);
+    }
+    
+    .article-download a:hover {
+        background: var(--deep-rust);
+        color: white;
+    }
+    
+    /* Footer */
+    footer {
+        background: var(--charcoal);
+        color: var(--cream);
+        padding: 4rem 2rem 2rem;
+        text-align: center;
+    }
+    
+    .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    .social-links {
+        display: flex;
+        gap: 2rem;
+        justify-content: center;
+        margin-bottom: 2rem;
+    }
+    
+    .social-links a {
+        color: var(--cream);
+        text-decoration: none;
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        transition: var(--transition);
+    }
+    
+    .social-links a:hover {
+        color: var(--soft-gold);
+    }
+    
+    .copyright {
+        font-size: 0.85rem;
+        opacity: 0.6;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(250, 247, 242, 0.1);
+    }
+    
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+        .about-content {
+            grid-template-columns: 1fr;
+        }
+        
+        .about-image {
+            order: -1;
+        }
+        
+        section {
+            padding: 4rem 1.5rem;
+        }
+        
+        .article-item {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        
+        .article-number {
+            font-size: 2.5rem;
+        }
+        
+        .cta-buttons {
+            flex-direction: column;
+        }
+        
+        .btn {
+            width: 100%;
+            text-align: center;
+        }
+        
+        .article-download {
+            width: 100%;
+        }
+    }
+    
+    /* Success Message */
+    .success-message {
+        background: var(--muted-sage);
+        color: white;
+        padding: 1rem;
+        text-align: center;
+        margin-top: 1rem;
+        border-radius: 2px;
+        display: none;
+    }
+    
+    .success-message.show {
+        display: block;
+        animation: slideIn 0.3s ease-out;
+    }
+    
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .btn.loading {
+        opacity: 0.6;
+        pointer-events: none;
+    }
+    
+    .btn.loading::after {
+        content: '...';
+    }
+</style>
+```
+
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>
+                <span>Shut The</span>
+                <strong>F**K UP</strong>
+            </h1>
+            <p class="subtitle">A Book by Jazmine L. Ramzy</p>
+            <p class="tagline">The Art of Powerful Listening in a World That Won't Stop Talking</p>
+            <div class="cta-buttons">
+                <a href="#downloads" class="btn btn-primary"><span>Get Free Resources</span></a>
+                <a href="#about" class="btn btn-secondary"><span>Learn More</span></a>
+            </div>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+```
+<!-- About Section -->
+<section id="about" class="about">
+    <div class="container">
+        <h2 class="section-title">What if the reason you feel so unheard</h2>
+        <p class="section-subtitle">is because you've stopped listening to yourself?</p>
+        
+        <div class="about-content">
+            <div class="about-text">
+                <p>"We're more connected than ever—and lonelier, angrier, more divided than we've been in generations."</p>
+                
+                <p><em>Shut The F**k Up</em> isn't another book about being a better listener. It's about learning to listen to yourself FIRST—to your intuition, your body, your truth—before you can truly hear anyone else.</p>
+                
+                <p>Through the intertwined stories of seven people across different generations, races, and family structures, this book reveals how self-betrayal creates envy, shame destroys connection, and even the anger you think "no one hears" is poisoning your relationships.</p>
+                
+                <p>But this isn't a book about doom. It's a roadmap. A guide to breaking the toxic cycles, healing your attachment wounds, and reclaiming real connection in a digital world designed to keep us distracted.</p>
+            </div>
+            
+            <div class="about-image">
+                <!-- Placeholder for book cover or author photo -->
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Free Downloads Section -->
+<section id="downloads" class="downloads">
+    <div class="container">
+        <h2 class="section-title">Free Resources</h2>
+        <p class="section-subtitle">Start Your Journey Today</p>
+        
+        <div class="download-grid">
+            <!-- Book Club Guide -->
+            <div class="download-card">
+                <div class="download-icon">📖</div>
+                <h3>Book Club Discussion Guide</h3>
+                <p>41 powerful discussion questions + 5 experiential exercises designed to create vulnerable, transformative conversations. Perfect for book clubs, therapy groups, or solo reflection.</p>
+                
+                <a href="Book_Club_Discussion_Guide.pdf" download class="btn btn-primary" style="display: block; text-align: center; text-decoration: none;">
+                    <span>Download Free Guide (PDF)</span>
+                </a>
+            </div>
+            
+            <!-- 5 Essential Essays -->
+            <div class="download-card">
+                <div class="download-icon">✍️</div>
+                <h3>5 Essential Essays</h3>
+                <p>Deep dives into the envy-shame-anger pipeline, ghosting culture, online trolling, people-pleasing, and what kids really need. 13,000+ words of transformation.</p>
+                
+                <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                    <a href="01_The_Root_Of_Online_Trolling_Is_Shame.pdf" download class="btn btn-secondary" style="text-decoration: none; display: block; text-align: center; padding: 0.75rem;">
+                        <span>Download All Essays (PDFs)</span>
+                    </a>
+                </div>
+                <p class="form-note" style="margin-top: 1rem;">Individual essays also available in the Featured Writing section below</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Key Frameworks Section -->
+<section class="frameworks">
+    <div class="container">
+        <h2 class="section-title">The Frameworks That Will Change Your Life</h2>
+        <p class="section-subtitle">Core Concepts from the Book</p>
+        
+        <div class="framework-grid">
+            <div class="framework-item">
+                <h3>The Toxic Trio</h3>
+                <p>Envy, Shame, and Anger—the three emotions that team up to destroy your relationships. Learn how they connect and how to break the cycle.</p>
+            </div>
+            
+            <div class="framework-item">
+                <h3>The Self-Betrayal → Envy Pipeline</h3>
+                <p>You're not envious of them. You're envious of the version of yourself you're not allowing to exist. Here's how to transform envy into aligned action.</p>
+            </div>
+            
+            <div class="framework-item">
+                <h3>The 5 Masks of Shame</h3>
+                <p>How shame disguises itself in conversations: defensiveness, blame, attack, withdrawal, and contempt. Recognize them to disarm them.</p>
+            </div>
+            
+            <div class="framework-item">
+                <h3>The Anger You Think No One Hears</h3>
+                <p>Road rage, cruel self-talk, online trolling—the anger you discharge "harmlessly" is destroying you. Because YOU always hear it.</p>
+            </div>
+            
+            <div class="framework-item">
+                <h3>Emotional Pacing</h3>
+                <p>What Love Jones and Sade taught us about sitting with feelings. The lost art of letting moments breathe in a world of instant everything.</p>
+            </div>
+            
+            <div class="framework-item">
+                <h3>Cross-Cultural Listening</h3>
+                <p>How to navigate high-context vs. low-context cultures, polychronic vs. monochronic time, and why your father-in-law's silence means "I accept you."</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Articles Preview -->
+<section class="articles-preview">
+    <div class="container">
+        <h2 class="section-title">Featured Writing</h2>
+        <p class="section-subtitle">Essays on Listening, Connection, and Healing</p>
+        
+        <div class="article-list">
+            <div class="article-item">
+                <div class="article-number">01</div>
+                <div class="article-content">
+                    <h3>The Root of Online Trolling Is Shame</h3>
+                    <p>Why hurt people hurt people—and how to stop the cycle. A deep dive into the psychology of online cruelty and the shame that drives it.</p>
+                </div>
+                <div class="article-download">
+                    <a href="01_The_Root_Of_Online_Trolling_Is_Shame.pdf" download>Download PDF</a>
+                </div>
+            </div>
+            
+            <div class="article-item">
+                <div class="article-number">02</div>
+                <div class="article-content">
+                    <h3>Your Body Is Screaming At You</h3>
+                    <p>The hidden cost of people-pleasing and why listening to yourself is the most radical thing you can do. When grief meets self-betrayal.</p>
+                </div>
+                <div class="article-download">
+                    <a href="02_Your_Body_Is_Screaming_At_You.pdf" download>Download PDF</a>
+                </div>
+            </div>
+            
+            <div class="article-item">
+                <div class="article-number">03</div>
+                <div class="article-content">
+                    <h3>The Envy-Shame-Anger Pipeline</h3>
+                    <p>How three toxic emotions team up to destroy your closest relationships—and how to break the cycle before it's too late.</p>
+                </div>
+                <div class="article-download">
+                    <a href="03_The_Envy_Shame_Anger_Pipeline.pdf" download>Download PDF</a>
+                </div>
+            </div>
+            
+            <div class="article-item">
+                <div class="article-number">04</div>
+                <div class="article-content">
+                    <h3>Your Kids Don't Need More Things</h3>
+                    <p>They need you to get on the floor and play with them. How speaking their love language changes everything.</p>
+                </div>
+                <div class="article-download">
+                    <a href="04_Your_Kids_Dont_Need_More_Things.pdf" download>Download PDF</a>
+                </div>
+            </div>
+            
+            <div class="article-item">
+                <div class="article-number">05</div>
+                <div class="article-content">
+                    <h3>From Talking for Hours to Ghosting in Seconds</h3>
+                    <p>How technology rewired our attachment systems—and why each generation connects differently.</p>
+                </div>
+                <div class="article-download">
+                    <a href="05_From_Talking_For_Hours_To_Ghosting.pdf" download>Download PDF</a>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="#downloads" class="btn btn-primary"><span>Get All 5 Essays (Free Download)</span></a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-content">
+        <h3 style="font-family: var(--font-display); font-size: 2rem; font-style: italic; margin-bottom: 2rem;">Shut The F**k Up</h3>
+        
+        <div class="social-links">
+            <a href="https://instagram.com/jazzylashae" target="_blank">Instagram</a>
+            <a href="https://twitter.com/jlashae" target="_blank">X (Twitter)</a>
+            <a href="/cdn-cgi/l/email-protection#f0939f9e84919384b09a918a9d999e9582919d8a89de939f9d">Email</a>
+        </div>
+        
+        <p style="max-width: 600px; margin: 0 auto 2rem; line-height: 1.8;">
+            Join the movement. Learn to listen to yourself first. Then to everyone else. 
+            Because that's how we heal—individually and collectively.
+        </p>
+        
+        <div class="copyright">
+            <p>&copy; 2025 Jazmine L. Ramzy. All rights reserved.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.75rem;">The Art of Powerful Listening in a World That Won't Stop Talking</p>
+        </div>
+    </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+    
+    // Form handlers
+    function handleBookClubDownload(event) {
+        event.preventDefault();
+        const form = event.target;
+        const btn = form.querySelector('button');
+        const email = form.querySelector('input[name="email"]').value;
+        
+        btn.classList.add('loading');
+        btn.disabled = true;
+        
+        setTimeout(() => {
+            document.getElementById('bookclub-success').classList.add('show');
+            triggerDownload('book-club-guide.pdf');
+            sendToMailingList(email, 'book-club');
+            
+            btn.classList.remove('loading');
+            btn.disabled = false;
+            form.reset();
+            
+            console.log('Book Club Guide requested by:', email);
+            
+            setTimeout(() => {
+                document.getElementById('bookclub-success').classList.remove('show');
+            }, 5000);
+        }, 1000);
+    }
+    
+    function handleEssaysDownload(event) {
+        event.preventDefault();
+        const form = event.target;
+        const btn = form.querySelector('button');
+        const email = form.querySelector('input[name="email"]').value;
+        
+        btn.classList.add('loading');
+        btn.disabled = true;
+        
+        setTimeout(() => {
+            document.getElementById('essays-success').classList.add('show');
+            triggerDownload('five-essential-essays.pdf');
+            sendToMailingList(email, 'essays');
+            
+            btn.classList.remove('loading');
+            btn.disabled = false;
+            form.reset();
+            
+            console.log('Essays requested by:', email);
+            
+            setTimeout(() => {
+                document.getElementById('essays-success').classList.remove('show');
+            }, 5000);
+        }, 1000);
+    }
+    
+    function triggerDownload(filename) {
+        const link = document.createElement('a');
+        link.href = `/downloads/${filename}`;
+        link.download = filename;
+        link.click();
+    }
+    
+    function sendToMailingList(email, downloadType) {
+        // Replace with your actual email service
+        fetch('https://formspree.io/f/YOUR_FORM_ID', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                email: email,
+                download: downloadType,
+                timestamp: new Date().toISOString()
+            })
+        }).then(response => {
+            if (response.ok) {
+                console.log('Email captured successfully');
+            }
+        }).catch(error => {
+            console.error('Error capturing email:', error);
+        });
+    }
+    
+    // Intersection Observer for scroll animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -100px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+    
+    document.querySelectorAll('.article-item, .framework-item, .download-card').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)
+```
